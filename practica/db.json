@@ -1,3 +1,22 @@
 {
-  "productos": []
+  "productos": [
+    {
+      "nombre": "5",
+      "precio": "5555555555555",
+      "stock": "8",
+      "id": "41c5"
+    },
+    {
+      "id": "7dcf",
+      "nombre": "3",
+      "precio": "2",
+      "stock": "1"
+    },
+    {
+      "id": "e74f",
+      "nombre": "3",
+      "precio": "1",
+      "stock": "2"
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-import { postProduct, getProduct, deleteProduct } from "../services/servicios.js";
+import { postProduct, getProduct, deleteProduct,updateProduct } from "../services/servicios.js";
 
 const nombre = document.getElementById("nombre");
 const precio = document.getElementById("precio");
@@ -49,6 +49,7 @@ async function productosAlmacenados() {
             const prod = productos[i];
 
             const contenedor = document.createElement("div");
+            contenedor.id = "contenedor";
 
             const nombreP = document.createElement("p");
             nombreP.textContent = `Nombre: ${prod.nombre}`;
@@ -71,10 +72,48 @@ async function productosAlmacenados() {
                 }
             });
 
+            
+            
+            const btnEditar = document.createElement("button");
+            btnEditar.textContent = "Editar";
+
+            btnEditar.addEventListener("click", async function () {
+            
+                nombre.value = prod.nombre;
+                precio.value = prod.precio;
+                stock.value = prod.stock;
+
+                const btnGuardarCambios = document.createElement("button");
+                btnGuardarCambios.textContent = "Actualizar";
+                btnGuardarCambios.onclick = async function () {
+                    const productoActualizado = {
+                        nombre: nombre.value,
+                        precio: parseFloat(precio.value),
+                        stock: parseInt(stock.value)
+                    };
+
+                    try {
+                        await updateProduct(prod.id, productoActualizado);
+                        console.log("Producto actualizado:", productoActualizado);
+                    } catch (error) {
+                        console.error("Error al actualizar producto:", error);
+                    }
+
+                    nombre.value = "";
+                    precio.value = "";
+                    stock.value = "";
+
+                    productosAlmacenados();
+                };
+
+                contenedor.appendChild(btnGuardarCambios);
+            });
+
             contenedor.appendChild(nombreP);
             contenedor.appendChild(precioP);
             contenedor.appendChild(stockP);
             contenedor.appendChild(btnEliminar);
+            contenedor.appendChild (btnEditar);
 
             creadoProducto.appendChild(contenedor);
         }

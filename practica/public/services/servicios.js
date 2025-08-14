@@ -53,4 +53,26 @@ async function deleteProduct(id) {
     }
 }
 
-export { postProduct,getProduct,deleteProduct }
+async function updateProduct(id, updatedData) {
+    try {
+        const response = await fetch(`http://localhost:3001/productos/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(updatedData)
+        });
+
+        if (!response.ok) {
+            throw new Error("No se pudo actualizar el producto");
+        }
+
+        const productoActualizado = await response.json();
+        return productoActualizado;
+    } catch (error) {
+        console.error("Error al actualizar el producto:", error);
+        throw error;
+    }
+}
+
+export { postProduct,getProduct,deleteProduct,updateProduct }

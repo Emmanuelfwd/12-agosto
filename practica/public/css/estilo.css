@@ -1,0 +1,76 @@
+*{
+    box-sizing: border-box;
+    
+
+    border: 0;
+    outline: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    
+}
+body{
+    font-family: Arial, sans-serif;
+    background-color: #cecbcb;
+    margin: 0;
+    padding: 20px;
+}
+
+input[type="text"],
+input[type="number"]{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button{
+    background: #5cb85c;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #4cae4c;
+}
+
+
+#creadoProducto{
+    margin-top: 20px;
+
+    padding: 20px;
+    background: rgb(194, 179, 179);
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(160, 133, 133, 0.1);
+    size: 20px;
+}
+#formulario{
+    margin-top: 20px;
+    padding: 20px;
+    background: gray;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+p{
+    
+    color: #333;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+}
+
+#contenedor {
+    display: inline-block;
+    vertical-align: top;
+    height: fit-content;
+    width: fit-content;
+    line-height: 1.5;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    text-align: center;
+    margin-right: 10px; /* opcional para espacio entre cajas */
+}
